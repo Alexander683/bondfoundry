@@ -82,6 +82,12 @@ class TestPricing:
         y = analytics.yield_from_price(UST, D(p["clean_price"]), VD)
         assert D(y["ytm_pct"]) == pytest.approx(D("4.65"), abs=D("0.01"))
 
+    @pytest.mark.parametrize("clean_price", ["1", "500"])
+    def test_yield_from_price_returns_none_when_solver_does_not_converge(
+        self, clean_price: str
+    ) -> None:
+        assert analytics.yield_from_price(UST, D(clean_price), VD)["ytm_pct"] is None
+
     @pytest.mark.parametrize("clean_price", ["0", "-10", "NaN", "Infinity", "-Infinity"])
     def test_yield_from_price_rejects_non_positive_or_non_finite_price(
         self, clean_price: str

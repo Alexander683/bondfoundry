@@ -315,11 +315,11 @@ class BondPricingEngine:
             rounded = pv.quantize(quantum, rounding=ROUND_HALF_UP)
             dpv /= base
             if abs(dpv) < quantum:
-                break
+                return ytm.quantize(yield_quantum, rounding=ROUND_HALF_UP)
             diff = rounded - target_dirty
             if abs(diff) < tolerance:
-                break
+                return ytm.quantize(yield_quantum, rounding=ROUND_HALF_UP)
             ytm -= diff / dpv
             if ytm < Decimal("-0.1") or ytm > 1:
-                break
-        return ytm.quantize(yield_quantum, rounding=ROUND_HALF_UP)
+                return None
+        return None
