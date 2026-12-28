@@ -62,6 +62,7 @@ Notable changes to BondFoundry. The format follows
 
 ### Fixed
 
+- `bondfoundry-desk fix build` rejects a zero, negative or non-finite quantity, a negative or non-finite price and an invalid ISIN, instead of building an order `fix validate` rejects ([#277](https://github.com/esploro-group/bondfoundry/issues/277)).
 - `bondfoundry-desk batch`: `--out` with an unsupported extension (such as `.xls` or `.txt`) is rejected before pricing, instead of silently writing CSV ([#275](https://github.com/esploro-group/bondfoundry/issues/275)).
 - FIX gateway: above-materiality orders now join the agent service's approval queue and get
   their final `ExecutionReport` (`Filled` or `Rejected`) once a human decides. Approval
